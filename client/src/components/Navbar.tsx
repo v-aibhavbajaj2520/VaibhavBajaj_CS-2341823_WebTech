@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Feather, User as UserIcon, Search, PlusCircle, LogOut, X, Settings } from 'lucide-react';
+import { Feather, User as UserIcon, Search, PlusCircle, LogOut, X, Settings, Menu } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import axios from 'axios';
@@ -11,6 +11,7 @@ const Navbar = () => {
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState([]);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -25,14 +26,27 @@ const Navbar = () => {
 
   return (
     <>
-      <nav className="fixed top-0 left-0 right-0 z-50 glass border-b border-border/50">
-        <div className="container mx-auto px-6 h-16 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2 group">
-            <div className="w-8 h-8 bg-foreground rounded-full flex items-center justify-center group-hover:rotate-12 transition-transform duration-300">
-              <Feather size={18} className="text-background" />
-            </div>
-            <span className="font-serif text-xl font-bold tracking-tight">INK & ECHO</span>
-          </Link>
+      <motion.nav 
+        initial={{ y: -20, opacity: 0, x: '-50%' }}
+        animate={{ y: 0, opacity: 1, x: '-50%' }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        className="fixed top-6 left-1/2 z-50 glass border border-border/50 rounded-full w-[90%] md:w-[60%]"
+      >
+        <div className="px-6 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <button 
+              onClick={() => setIsMobileMenuOpen(true)}
+              className="md:hidden text-muted hover:text-foreground transition-colors"
+            >
+              <Menu size={22} />
+            </button>
+            <Link to="/" className="flex items-center gap-2 group">
+              <div className="w-8 h-8 bg-foreground rounded-full flex items-center justify-center group-hover:rotate-12 transition-transform duration-300">
+                <Feather size={18} className="text-background" />
+              </div>
+              <span className="font-serif text-lg md:text-xl font-bold tracking-tight">INK & ECHO</span>
+            </Link>
+          </div>
 
           <div className="flex items-center gap-8">
             <div className="hidden md:flex items-center gap-6 text-sm font-medium text-muted">
@@ -43,7 +57,7 @@ const Navbar = () => {
 
             <div className="h-4 w-[1px] bg-border hidden md:block" />
 
-            <div className="flex items-center gap-5">
+            <div className="flex items-center gap-3 md:gap-5">
               <button
                 onClick={() => setIsSearchOpen(true)}
                 className="text-muted hover:text-foreground transition-colors"
@@ -126,7 +140,78 @@ const Navbar = () => {
             </div>
           </div>
         </div>
-      </nav>
+      </motion.nav>
+
+      {/* Mobile Menu Overlay */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] md:hidden"
+          >
+            <div 
+              className="absolute inset-0 bg-background/60 backdrop-blur-md"
+              onClick={() => setIsMobileMenuOpen(false)}
+            />
+            <motion.div
+              initial={{ x: '-100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '-100%' }}
+              transition={{ type: "spring", damping: 25, stiffness: 200 }}
+              className="absolute top-0 left-0 bottom-0 w-[280px] bg-background border-r border-border p-6 shadow-2xl flex flex-col"
+            >
+              <div className="flex items-center justify-between mb-10">
+                <span className="font-serif text-xl font-bold">Menu</span>
+                <button 
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="p-2 hover:bg-accent rounded-full transition-colors"
+                >
+                  <X size={24} />
+                </button>
+              </div>
+
+              <div className="flex flex-col gap-6">
+                <Link 
+                  to="/" 
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="text-lg font-medium hover:text-foreground transition-colors flex items-center gap-4"
+                >
+                  <div className="w-2 h-2 rounded-full bg-foreground" />
+                  Home
+                </Link>
+                <Link 
+                  to="/discover" 
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="text-lg font-medium hover:text-foreground transition-colors flex items-center gap-4"
+                >
+                  <div className="w-2 h-2 rounded-full bg-border" />
+                  Discover
+                </Link>
+                <Link 
+                  to="/story" 
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="text-lg font-medium hover:text-foreground transition-colors flex items-center gap-4"
+                >
+                  <div className="w-2 h-2 rounded-full bg-border" />
+                  Our Story
+                </Link>
+              </div>
+
+              <div className="mt-auto pt-6 border-t border-border">
+                <p className="text-xs text-muted font-bold uppercase tracking-widest mb-4">Connect</p>
+                <div className="flex gap-4">
+                  {/* Placeholder for social links or other footer-like items */}
+                  <div className="w-10 h-10 rounded-full bg-accent border border-border flex items-center justify-center">
+                    <Feather size={18} />
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <AnimatePresence>
         {isSearchOpen && (

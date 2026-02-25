@@ -11,25 +11,25 @@ const Footer = () => {
       links: [
         { label: 'All Stories', href: '/discover' },
         { label: 'Our Story', href: '/story' },
-        { label: 'Study Mode', href: '#' },
-        { label: 'Top Writers', href: '#' },
+        { label: 'Write', href: '/create' },
+        { label: 'Top Writers', href: '/discover' },
       ]
     },
     {
       title: 'Company',
       links: [
         { label: 'About Us', href: '/story' },
-        { label: 'Privacy Policy', href: '#' },
-        { label: 'Terms of Service', href: '#' },
-        { label: 'Careers', href: '#' },
+        { label: 'Contact Us', href: '/contact' },
+        { label: 'Settings', href: '/settings' },
+        { label: 'Join Community', href: '/join' },
       ]
     },
     {
       title: 'Community',
       links: [
-        { label: 'Help Center', href: '#' },
-        { label: 'Guidelines', href: '#' },
-        { label: 'Status', href: '#' },
+        { label: 'Help Center', href: '/contact' },
+        { label: 'Guidelines', href: '/story' },
+        { label: 'Discover', href: '/discover' },
         { label: 'RSS Feed', href: '#' },
       ]
     }

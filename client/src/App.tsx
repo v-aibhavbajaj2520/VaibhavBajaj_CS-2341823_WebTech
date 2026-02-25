@@ -10,6 +10,7 @@ import Join from './pages/Join';
 import Discover from './pages/Discover';
 import OurStory from './pages/OurStory';
 import Settings from './pages/Settings';
+import Contact from './pages/Contact';
 
 import { GoogleOAuthProvider } from '@react-oauth/google';
 
@@ -33,6 +34,7 @@ function App() {
                 <Route path="/login" element={<Login />} />
                 <Route path="/join" element={<Join />} />
                 <Route path="/settings" element={<Settings />} />
+                <Route path="/contact" element={<Contact />} />
               </Routes>
             </main>
           </div>

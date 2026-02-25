@@ -60,12 +60,12 @@ const Home = () => {
           The premium space for thinkers, writers, and students. Experience blogs that resonate, connect, and transform into knowledge.
         </p>
         <div className="mt-10 flex gap-4">
-          <button className="px-8 py-3 bg-foreground text-background font-medium rounded-full hover:scale-105 transition-transform">
+          <Link to="/discover" className="px-8 py-3 bg-foreground text-background font-medium rounded-full hover:scale-105 transition-transform">
             Start Reading
-          </button>
-          <button className="px-8 py-3 border border-foreground/20 rounded-full hover:bg-accent transition-colors">
+          </Link>
+          <Link to="/story" className="px-8 py-3 border border-foreground/20 rounded-full hover:bg-accent transition-colors">
             Our Story
-          </button>
+          </Link>
         </div>
       </section>
 

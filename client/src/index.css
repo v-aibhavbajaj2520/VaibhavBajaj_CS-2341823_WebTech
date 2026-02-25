@@ -31,11 +31,12 @@
 }
 
 .glass {
-  @apply bg-background/80 backdrop-blur-md border border-border;
+  @apply bg-background/70 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)];
 }
 
 .text-gradient {
   background: linear-gradient(135deg, #fff 0%, #666 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }

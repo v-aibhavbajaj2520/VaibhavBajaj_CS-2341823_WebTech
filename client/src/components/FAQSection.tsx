@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Minus, HelpCircle, Sparkles, MessageCircle, Bug } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const FAQSection = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -41,14 +42,16 @@ const FAQSection = () => {
               Find answers to common questions about navigating our digital storytelling space. 
               Still lost? Reach out to our keepers.
             </p>
-            <motion.button 
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="px-8 py-4 bg-accent text-foreground border border-border rounded-2xl font-bold flex items-center gap-3"
-            >
-              Contact Support 
-              <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-            </motion.button>
+            <Link to="/contact">
+              <motion.button 
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="px-8 py-4 bg-accent text-foreground border border-border rounded-2xl font-bold flex items-center gap-3 w-fit"
+              >
+                Contact Support 
+                <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
+              </motion.button>
+            </Link>
           </div>
 
           {/* Accordion Section */}
