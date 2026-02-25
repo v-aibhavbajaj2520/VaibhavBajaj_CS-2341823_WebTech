@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #121110;
+  --color-foreground: #ffffff;
+  --color-accent: #111111;
+  --color-muted: #666666;
+  --color-border: #222222;
+  
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-serif: "Playfair Display", serif;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground selection:bg-foreground selection:text-background;
+    font-feature-settings: "ss01", "ss02", "cv01", "cv02";
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-accent border border-border rounded-full;
+  }
+}
+
+.glass {
+  @apply bg-background/80 backdrop-blur-md border border-border;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #fff 0%, #666 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
